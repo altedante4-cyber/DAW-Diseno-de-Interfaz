@@ -1,0 +1,35 @@
+.btn-hamburguesa {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+
+#mensaje.cambiado {
+  font-weight: bold;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+details summary:hover {
+  color: #075985;
+}
+
+@media (max-width: 600px) {
+  .btn-hamburguesa {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav.abierto {
+    display: flex;
+    flex-direction: column;
+  }
+}

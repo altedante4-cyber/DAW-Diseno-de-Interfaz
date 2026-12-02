@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos e interacción básica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button class="btn-hamburguesa" aria-label="Abrir o cerrar menú">☰</button>
+    <nav class="nav">
+      <a href="#clic">Clic</a>
+      <a href="#menu">Menú</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="clic">
+      <h1>Ejercicio 2 · Reacciona a un clic</h1>
+      <button id="boton-clic">Pulsa aquí</button>
+      <p id="mensaje">Este texto cambiará al pulsar el botón.</p>
+      <p id="elemento-raton">Pasa el ratón por aquí.</p>
+      <p>mouseover ejecuta JavaScript al entrar el ratón; :hover aplica estilos CSS mientras está encima.</p>
+    </section>
+
+    <section id="menu">
+      <h2>Ejercicio 3 · Menú hamburguesa</h2>
+    </section>
+
+    <section id="preguntas">
+      <h2>Ejercicio 4 · Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué hace addEventListener?</summary>
+        <p>Permite ejecutar una función cuando ocurre un evento.</p>
+      </details>
+      <details>
+        <summary>¿Para qué sirve el menú hamburguesa?</summary>
+        <p>Permite mostrar u ocultar la navegación en pantallas pequeñas.</p>
+      </details>
+      <details>
+        <summary>¿Se puede usar el acordeón con teclado?</summary>
+        <p>Sí. Se puede recorrer con Tab y abrir o cerrar con Enter.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
