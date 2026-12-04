@@ -1,13 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIW - Ejercicios</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const pagesRoot = "/DAW-Diseno-de-Interfaz";
+    if (location.pathname === pagesRoot || location.pathname === `${pagesRoot}/`) {
+      location.replace(`${pagesRoot}/index.html${location.search}${location.hash}`);
+    }
+  </script>
+  <meta name="description" content="Índice de entregas y ejercicios de Diseño de Interfaces Web, organizados por unidad.">
+  <title>Diseño de Interfaces Web · Entregas por unidad</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f3f6fb; }
+    body { max-width: 900px; margin: 0 auto; padding: 3rem 1.25rem; }
+    h1 { margin-bottom: .5rem; } .intro { color: #4b5568; margin-top: 0; }
+    .unidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    section { background: white; border: 1px solid #dce3ee; border-radius: 12px; padding: 1.25rem; }
+    h2 { margin-top: 0; } ul { margin-bottom: 0; padding-left: 1.2rem; } li + li { margin-top: .55rem; }
+    a { color: #174ea6; } a:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+  </style>
 </head>
 <body>
-    <p><a href="ejercicios/c7-inicio/index.html">Página de inicio del cuaderno DIW</a></p>
-    <p><a href="Unidad4/ActividadC1/index.html">Actividad C1 - JavaScript y el DOM</a></p>
-    <p><a href="Unidad4C2C3C4/index.html">Unidad 4 - Ejercicios C2, C3 y C4</a></p>
+  <header>
+    <h1>Diseño de Interfaces Web</h1>
+    <p class="intro">Entregas y ejercicios organizados por unidad.</p>
+  </header>
+  <main class="unidades">
+    <section aria-labelledby="unidad1"><h2 id="unidad1"><a href="Unidad1/">Unidad 1</a></h2>
+      <ul>
+        <li><a href="Unidad1/c1-flexbox/">C1 · Cabecera con Flexbox</a></li>
+        <li><a href="Unidad1/c2-responsive/">C2 · Diseño responsive</a></li>
+        <li><a href="Unidad1/c3-grid/">C3 · Maquetación con Grid</a></li>
+        <li><a href="Unidad1/02-productos/">Ejercicio 2 · Selectores CSS</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="unidad2"><h2 id="unidad2"><a href="Unidad2/">Unidad 2</a></h2>
+      <ul>
+        <li><a href="Unidad2/c7-inicio/">C7 · Página de inicio</a></li>
+        <li><a href="Unidad2/c8-audio/">C8 · Audio</a></li>
+        <li><a href="Unidad2/c9-video/">C9 · Vídeo</a></li>
+        <li><a href="Unidad2/c10-animaciones/">C10 · Animaciones</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="unidad4"><h2 id="unidad4"><a href="Unidad4/">Unidad 4</a></h2>
+      <ul>
+        <li><a href="Unidad4/ActividadC1/">C1 · JavaScript y el DOM</a> (<a href="Unidad4/ActividadC1/entrega.pdf">PDF</a>)</li>
+        <li><a href="Unidad4/ActividadC2C3C4/">C2, C3 y C4 · Eventos e interacción</a></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

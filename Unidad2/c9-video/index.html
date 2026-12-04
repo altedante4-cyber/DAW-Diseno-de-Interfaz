@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad C8 - Reproductor de audio</title>
-    <link rel="stylesheet" href="../c2-responsive/styles.css">
-    <link rel="stylesheet" href="../c3-grid/styles.css">
+    <title>Actividad C9 - Vídeo de presentación</title>
+    <link rel="stylesheet" href="../../Unidad1/c2-responsive/styles.css">
+    <link rel="stylesheet" href="../../Unidad1/c3-grid/styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="contenedor">
@@ -14,13 +15,22 @@
                 <h1>Tienda de material de oficina</h1>
                 <p>Todo lo que necesitas para tus ideas.</p>
             </div>
-            <a href="../../index.html">Volver a tareas</a>
+            <a href="../index.html">Volver a ejercicios de la unidad</a>
         </header>
+
+        <section class="hero">
+            <video autoplay muted loop playsinline poster="media/poster-diw.jpg" aria-hidden="true">
+                <source src="media/presentacion-diw.mp4" type="video/mp4">
+                <source src="media/presentacion-diw.webm" type="video/webm">
+            </video>
+            <h2>Ideas en movimiento</h2>
+        </section>
 
         <aside>
             <h2>Menú</h2>
             <nav aria-label="Menú de la tienda">
                 <a href="#bienvenida">Bienvenida</a>
+                <a href="#video">Vídeo</a>
                 <a href="#catalogo">Catálogo</a>
                 <a href="#contacto">Contacto</a>
             </nav>
@@ -35,6 +45,16 @@
                     <source src="audio/jingle-tienda.ogg" type="audio/ogg">
                     Tu navegador no admite audio HTML5. Puedes <a href="audio/jingle-tienda.mp3">descargar el mensaje de bienvenida</a>.
                 </audio>
+            </section>
+
+            <section id="video" class="video-presentacion">
+                <h2>Conoce nuestra tienda</h2>
+                <p>Una breve presentación de nuestra papelería.</p>
+                <video controls preload="metadata" poster="media/poster-diw.jpg" aria-label="Vídeo de presentación de la tienda">
+                    <source src="media/presentacion-diw.mp4" type="video/mp4">
+                    <source src="media/presentacion-diw.webm" type="video/webm">
+                    Tu navegador no admite vídeo HTML5. Puedes <a href="media/presentacion-diw.mp4">descargar el vídeo</a>.
+                </video>
             </section>
 
             <section id="catalogo">
