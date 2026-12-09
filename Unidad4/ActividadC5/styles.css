@@ -1,0 +1,47 @@
+body {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+section {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+[role="tab"][aria-selected="true"] {
+  font-weight: bold;
+}
+
+.carrusel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+figure {
+  margin: 0;
+  text-align: center;
+}
+
+figure img {
+  display: block;
+  width: min(100%, 360px);
+  height: 220px;
+  object-fit: cover;
+  margin: 0 auto 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .carrusel { gap: 0.4rem; }
+  .carrusel button { padding: 0.4rem; }
+}

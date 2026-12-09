@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actividad C5 · Pestañas y carrusel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p><a href="../index.html">← Unidad 4</a></p>
+    <h1>Tienda de material de oficina</h1>
+
+    <section aria-label="Información del producto">
+      <div role="tablist" aria-label="Información y opiniones">
+        <button id="tab-info" role="tab" aria-selected="true" aria-controls="panel-info">Información</button>
+        <button id="tab-opiniones" role="tab" aria-selected="false" aria-controls="panel-opiniones">Opiniones</button>
+      </div>
+      <div id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+        <h2>Cuaderno A5</h2>
+        <p>Cuaderno de tapa dura con papel reciclado.</p>
+      </div>
+      <div id="panel-opiniones" role="tabpanel" aria-labelledby="tab-opiniones" hidden>
+        <h2>Opiniones</h2>
+        <p>“Buen papel y tamaño cómodo para llevar.”</p>
+      </div>
+    </section>
+
+    <section aria-label="Galería de productos">
+      <h2>Galería de productos</h2>
+      <div class="carrusel">
+        <button id="anterior" type="button" aria-label="Imagen anterior">Anterior</button>
+        <figure>
+          <img id="imagen" src="images/cuaderno.svg" alt="Cuaderno A5">
+          <figcaption id="descripcion">Cuaderno A5</figcaption>
+        </figure>
+        <button id="siguiente" type="button" aria-label="Imagen siguiente">Siguiente</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

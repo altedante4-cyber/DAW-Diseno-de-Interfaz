@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+  <rect width="720" height="440" fill="#e9f0e8"/>
+  <rect x="250" y="60" width="220" height="320" rx="12" fill="#2f6957"/>
+  <rect x="270" y="78" width="180" height="284" rx="5" fill="#f8f5e8"/>
+  <path d="M300 140h120M300 175h120M300 210h120M300 245h120M300 280h120" stroke="#b7c8bd" stroke-width="4"/>
+  <text x="360" y="330" text-anchor="middle" font-family="Arial" font-size="22" fill="#2f6957">CUADERNO A5</text>
+</svg>
