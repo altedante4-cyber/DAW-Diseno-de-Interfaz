@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Actividad C1 de la Unidad 5: análisis de navegación por teclado en Wikipedia y página accesible sin ratón.">
+  <meta name="description" content="Actividad C1 de la Unidad 5: capturas reales de Wikipedia navegando solo con teclado.">
   <title>Actividad C1 · Navega sin ratón · Unidad 5</title>
   <style>
     :root {
@@ -55,11 +55,9 @@
 
     a:focus-visible,
     button:focus-visible,
-    summary:focus-visible,
     [tabindex]:focus-visible,
     a:focus,
     button:focus,
-    summary:focus,
     [tabindex]:focus {
       outline: 3px solid #f4b400;
       outline-offset: 3px;
@@ -89,26 +87,23 @@
       font-size: .9em;
     }
 
-    table {
+    figure { margin: 0; }
+
+    figure + figure { margin-top: 1rem; }
+
+    img {
+      display: block;
       width: 100%;
-      border-collapse: collapse;
-      margin-top: .75rem;
+      height: auto;
+      border: 1px solid #dce3ee;
+      border-radius: 8px;
     }
 
-    caption {
-      text-align: left;
-      font-weight: 600;
-      padding-bottom: .5rem;
+    figcaption {
+      margin-top: .45rem;
+      color: #4b5568;
+      font-size: .9rem;
     }
-
-    th, td {
-      padding: .6rem;
-      border-bottom: 1px solid #dce3ee;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th { background: #f7f9fc; }
 
     footer {
       margin-top: 2rem;
@@ -118,7 +113,6 @@
 
     @media (max-width: 600px) {
       body { padding: 1.5rem 1rem; }
-      th, td { padding: .45rem; font-size: .95rem; }
     }
   </style>
 </head>
@@ -128,130 +122,69 @@
   <header>
     <p class="volver"><a href="../index.html">← Todas las unidades</a></p>
     <h1>Actividad C1 · Navega sin ratón</h1>
-    <p class="intro">Unidad 5 · Accesibilidad Web · Análisis de es.wikipedia.org</p>
-    <nav aria-label="Secciones de la actividad">
-      <a href="#analisis">Análisis</a>
-      <a href="#ruta">Ruta con teclado</a>
-      <a href="#comparativa">Comparativa</a>
-      <a href="#comprobacion">Comprobación</a>
+    <p class="intro">Unidad 5 · Accesibilidad Web · Capturas reales de es.wikipedia.org</p>
+    <nav aria-label="Pruebas con teclado">
+      <a href="#tab">Tab</a>
+      <a href="#shift-tab">Shift + Tab</a>
+      <a href="#enter">Enter</a>
+      <a href="#espacio">Espacio</a>
+      <a href="#escape">Escape</a>
     </nav>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section id="analisis" aria-labelledby="analisis-titulo" tabindex="-1">
-      <h2 id="analisis-titulo">Web analizada: es.wikipedia.org</h2>
-      <p>He revisado el HTML y las hojas de estilo de la portada de la Wikipedia en español. La navegación se puede completar con <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Espacio</kbd> y <kbd>Escape</kbd>.</p>
-
-      <ul>
-        <li><strong>¿Se ve siempre dónde está el foco?</strong> Sí. El tema Vector 2022 aplica <code>a:focus-visible { outline: solid 2px #36c; }</code> y mantiene un respaldo con <code>:focus</code>. El contorno se aprecia en enlaces y botones, aunque el azul puede confundirse con el color habitual de los enlaces.</li>
-        <li><strong>¿Hay elementos inaccesibles o trampas de foco?</strong> No se detecta una trampa en el recorrido principal. Los controles son enlaces y botones nativos, y los menús o el buscador se pueden abandonar con <kbd>Tab</kbd> o <kbd>Escape</kbd>. El problema es la cantidad de paradas: idiomas, herramientas, menús y contenido añaden muchos <kbd>Tab</kbd>.</li>
-        <li><strong>¿Tiene enlace «Saltar al contenido»?</strong> Sí. Justo al inicio del <code>&lt;body&gt;</code> aparece <code>&lt;a class="mw-jump-link" href="#bodyContent"&gt;Ir al contenido&lt;/a&gt;</code>. Se oculta con <code>clip</code> y se muestra al recibir el foco; el destino es <code>#bodyContent</code>.</li>
-      </ul>
+    <section id="tab" aria-labelledby="tab-titulo" tabindex="-1">
+      <h2 id="tab-titulo">Tab</h2>
+      <p>Primer <kbd>Tab</kbd> al cargar la página: aparece el enlace «Ir al contenido» en la esquina superior izquierda.</p>
+      <figure>
+        <img src="capturas/01-tab.png" alt="Captura de Wikipedia con el enlace «Ir al contenido» visible al recibir el foco." width="1280" height="800">
+        <figcaption>El foco entra en el enlace de salto, que normalmente está oculto.</figcaption>
+      </figure>
     </section>
 
-    <section id="ruta" aria-labelledby="ruta-titulo" tabindex="-1">
-      <h2 id="ruta-titulo">Ruta simulada hasta «Ayuda»</h2>
-      <p>El número exacto de pulsaciones cambia según la sesión y el ancho de la ventana. Esta es la ruta principal:</p>
-
-      <table>
-        <caption>Pasos seguidos solo con teclado</caption>
-        <thead>
-          <tr>
-            <th scope="col">Paso</th>
-            <th scope="col">Tecla</th>
-            <th scope="col">Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td><kbd>Tab</kbd></td>
-            <td>Aparece el enlace «Ir al contenido».</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td><kbd>Enter</kbd></td>
-            <td>El foco pasa al contenido principal (<code>#bodyContent</code>).</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td>
-            <td>Se recorre el buscador, los menús y la barra lateral.</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td><kbd>Tab</kbd></td>
-            <td>Se llega al enlace «Ayuda» de la barra lateral.</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td><kbd>Enter</kbd></td>
-            <td>Se abre <code>Ayuda:Contenidos</code>.</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td><kbd>Escape</kbd></td>
-            <td>Cierra sugerencias o menús abiertos; no es necesario si no hay ninguno.</td>
-          </tr>
-        </tbody>
-      </table>
+    <section id="shift-tab" aria-labelledby="shift-tab-titulo" tabindex="-1">
+      <h2 id="shift-tab-titulo">Shift + Tab</h2>
+      <p>Desde el buscador, <kbd>Shift</kbd> + <kbd>Tab</kbd> retrocede al logo de Wikipedia. El contorno azul indica dónde está el foco.</p>
+      <figure>
+        <img src="capturas/02-shift-tab.png" alt="Captura de Wikipedia con el logo enfocado y un contorno azul tras pulsar Shift y Tab." width="1280" height="800">
+        <figcaption>La navegación inversa también muestra el foco.</figcaption>
+      </figure>
     </section>
 
-    <section id="comparativa" aria-labelledby="comparativa-titulo" tabindex="-1">
-      <h2 id="comparativa-titulo">Wikipedia frente a una tienda compleja</h2>
-      <p>Una tienda como Amazon o PcComponentes tiene muchas más capas y controles. Eso no la hace inaccesible por sí sola, pero sí más difícil de recorrer sin ratón.</p>
-
-      <table>
-        <caption>Dificultad de uso sin ratón</caption>
-        <thead>
-          <tr>
-            <th scope="col">Aspecto</th>
-            <th scope="col">Wikipedia</th>
-            <th scope="col">Amazon / PcComponentes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Estructura</td>
-            <td>Navegación estable y pocos menús principales.</td>
-            <td>Megamenús, filtros, carruseles y recomendaciones.</td>
-          </tr>
-          <tr>
-            <td>Saltar al contenido</td>
-            <td>Enlace visible al enfocar, al inicio del cuerpo.</td>
-            <td>Puede existir, pero el volumen de controles sigue siendo alto.</td>
-          </tr>
-          <tr>
-            <td>Capas y ventanas</td>
-            <td>Pocas capas; los menús se cierran con <kbd>Escape</kbd>.</td>
-            <td>Avisos de cookies, diálogos y paneles que pueden interceptar el foco.</td>
-          </tr>
-          <tr>
-            <td>Número de paradas</td>
-            <td>Moderado.</td>
-            <td>Muy elevado antes de llegar al producto o a la ayuda.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p><strong>Conclusión:</strong> Wikipedia es más fácil de usar sin ratón porque reduce las paradas y mantiene una estructura sencilla. Una tienda compleja exige más paciencia, más pulsaciones y estar atento a ventanas que aparecen o desaparecen.</p>
+    <section id="enter" aria-labelledby="enter-titulo" tabindex="-1">
+      <h2 id="enter-titulo">Enter</h2>
+      <p>Con el enlace de salto enfocado, <kbd>Enter</kbd> lleva al contenido principal y el enlace desaparece.</p>
+      <figure>
+        <img src="capturas/03-enter.png" alt="Captura de Wikipedia mostrando el contenido principal tras activar el enlace «Ir al contenido» con Enter." width="1280" height="800">
+        <figcaption>El salto evita recorrer toda la cabecera y los menús.</figcaption>
+      </figure>
     </section>
 
-    <section id="comprobacion" aria-labelledby="comprobacion-titulo" tabindex="-1">
-      <h2 id="comprobacion-titulo">Comprobación de esta página</h2>
-      <p>Esta página también se ha construido para recorrerse sin ratón:</p>
-      <ul>
-        <li>El primer elemento del <code>body</code> es el enlace «Saltar al contenido», que lleva a <code>#contenido</code>.</li>
-        <li>Los enlaces y el destino del enlace de salto muestran un contorno amarillo de 3 px con <code>:focus-visible</code>.</li>
-        <li>No hay JavaScript ni componentes que atrapen el foco; todo usa HTML nativo.</li>
-        <li>La estructura emplea <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> y <code>footer</code>, con un solo <code>h1</code>.</li>
-      </ul>
-      <p>Prueba: pulsa <kbd>Tab</kbd> al cargar la página. El primer foco debe ser «Saltar al contenido»; pulsa <kbd>Enter</kbd> y seguirás tabulando desde el contenido principal.</p>
+    <section id="espacio" aria-labelledby="espacio-titulo" tabindex="-1">
+      <h2 id="espacio-titulo">Espacio</h2>
+      <p><kbd>Espacio</kbd> desplaza la página hacia abajo, sin usar el ratón.</p>
+      <figure>
+        <img src="capturas/06-espacio.png" alt="Captura de Wikipedia desplazada verticalmente tras pulsar la barra espaciadora." width="1280" height="800">
+        <figcaption>La página avanza sin necesidad de rueda ni barra de desplazamiento.</figcaption>
+      </figure>
+    </section>
+
+    <section id="escape" aria-labelledby="escape-titulo" tabindex="-1">
+      <h2 id="escape-titulo">Escape</h2>
+      <p>Al escribir en el buscador aparecen sugerencias. <kbd>Escape</kbd> las cierra y devuelve el foco al campo.</p>
+      <figure>
+        <img src="capturas/07-escape-antes.png" alt="Captura de Wikipedia con el buscador y las sugerencias de «accesibilidad» abiertas." width="1280" height="800">
+        <figcaption>Antes: sugerencias abiertas.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/08-escape-despues.png" alt="Captura de Wikipedia con las sugerencias cerradas tras pulsar Escape." width="1280" height="800">
+        <figcaption>Después: <kbd>Escape</kbd> cierra las sugerencias.</figcaption>
+      </figure>
     </section>
   </main>
 
   <footer>
-    <p>Actividad C1 · Unidad 5 · Diseño de Interfaces Web</p>
+    <p>Capturas de es.wikipedia.org · Actividad C1 · Unidad 5 · Diseño de Interfaces Web</p>
   </footer>
 </body>
 </html>
